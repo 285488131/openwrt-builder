@@ -26,6 +26,8 @@ jobs:
           URL="https://downloads.openwrt.org/releases/${VER}/targets/x86/64/${IB_TMP}.tar.zst"
           echo "IB_DIR=${IB_TMP}" >> "$GITHUB_ENV"
           curl -fL --retry 5 --retry-delay 3 -o ib.tar.zst "$URL"
+          # Update this checksum along with VER using the official OpenWrt sha256sums.
+          printf '%s  %s\n' '78ce7cda0409e4afad9226c3018c8827264790ae198118dfc735339d8211fc61' 'ib.tar.zst' | sha256sum --check -
           tar --zstd -xf ib.tar.zst
 
       - name: Download OpenClash ipk
